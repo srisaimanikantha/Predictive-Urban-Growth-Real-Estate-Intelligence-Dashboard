@@ -575,10 +575,9 @@ input:checked + .slider:before {
 }
 
 /* --- Utilities --- */
-transition: all 0.3s ease;
-
 button, .hotspot, select, input {
   cursor: none;
+  transition: all 0.3s ease;
 }
 
 /* --- Modal --- */
