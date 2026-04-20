@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZoneIQ — Real Estate Growth Intelligence Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Predictive real estate growth intelligence platform with anti-gravity glassmorphism UI. Analyze municipal data, pricing velocity, and rental absorption.">
+  </head>
+  <body>
+    <!-- Welcome Modal -->
+    <div id="welcome-modal" class="modal-overlay glass">
+      <div class="modal-content">
+        <h2 class="gradient-text">Welcome to ZoneIQ</h2>
+        <p>Your Intelligence Dashboard for Real Estate Growth.</p>
+        
+        <div class="quick-guide">
+          <div class="guide-item">
+            <span class="icon">📍</span>
+            <div class="text">
+              <strong>1. Explore Hotspots</strong>
+              <p>Click the pulsing dots on the map to analyze specific growth zones.</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="icon">📊</span>
+            <div class="text">
+              <strong>2. Review Velocity</strong>
+              <p>Check the right panel for detailed Radar Charts and Growth Scores.</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="icon">⚙️</span>
+            <div class="text">
+              <strong>3. Fine-Tune Filters</strong>
+              <p>Use the left sidebar to toggle data sources and adjust score thresholds.</p>
+            </div>
+          </div>
+        </div>
+
+        <button id="close-welcome" class="btn-primary">Enter Dashboard</button>
+      </div>
+    </div>
+
+    <div id="app">
+
+      <!-- Custom Cursor -->
+      <div id="custom-cursor">
+        <div class="cursor-dot"></div>
+      </div>
+
+      <!-- Main Container -->
+      <div class="dashboard-container">
+        <!-- Top Navbar -->
+        <nav class="navbar glass">
+          <div class="nav-left">
+            <div class="city-selector">
+              <select id="city-dropdown">
+                <option value="delhi">Delhi NCR</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="bengaluru">Bengaluru</option>
+              </select>
+            </div>
+            <div class="update-badge">
+              <span class="dot pulse"></span>
+              Last updated: 12m ago
+            </div>
+          </div>
+          <div class="nav-metrics">
+            <div class="metric-pill">
+              <span class="label">Hotspots Detected</span>
+              <span class="value teal-text">14</span>
+            </div>
+            <div class="metric-pill">
+              <span class="label">Avg Growth Score</span>
+              <span class="value violet-text">82.4</span>
+            </div>
+            <div class="metric-pill">
+              <span class="label">Top Zone</span>
+              <span class="value amber-text">Sector 150</span>
+            </div>
+            <button id="help-btn" class="glass-btn">?</button>
+          </div>
+        </nav>
+
+        <div class="main-layout">
+          <!-- Left Sidebar -->
+          <aside class="sidebar-left glass">
+            <div class="logo">
+              <span class="gradient-text">ZoneIQ</span>
+            </div>
+            
+            <div class="sidebar-section">
+              <h3>Data Sources</h3>
+              <div class="toggle-group">
+                <div class="toggle-item">
+                  <span>Municipal Declarations</span>
+                  <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div class="toggle-item">
+                  <span>Listing Density</span>
+                  <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div class="toggle-item">
+                  <span>Pricing Velocity</span>
+                  <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div class="toggle-item">
+                  <span>Rental Absorption</span>
+                  <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>Time Horizon</h3>
+              <div class="range-container">
+                <input type="range" min="24" max="60" value="36" step="12" class="glowing-range">
+                <div class="range-labels">
+                  <span>24m</span>
+                  <span>36m</span>
+                  <span>48m</span>
+                  <span>60m</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>Zone Score Threshold</h3>
+              <div class="range-container">
+                <input type="range" min="0" max="100" value="65" class="glowing-range">
+                <div class="range-value">65+</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Center Content (Map) -->
+          <main class="center-content">
+            <div class="map-container glass">
+              <!-- Grid background -->
+              <div class="map-grid"></div>
+              
+              <!-- Heatmap effect -->
+              <div class="heatmap-overlay"></div>
+
+              <!-- Hotspots -->
+              <div class="hotspot amber" style="top: 30%; left: 40%;" data-zone="Sector 150" data-score="92" data-appr="18.5" data-infra="12">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="hotspot-dot"></div>
+              </div>
+
+              <div class="hotspot teal" style="top: 55%; left: 65%;" data-zone="Whitefield Ext" data-score="84" data-appr="14.2" data-infra="8">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="hotspot-dot"></div>
+              </div>
+
+              <div class="hotspot teal" style="top: 20%; left: 75%;" data-zone="Gopanpally" data-score="78" data-appr="11.8" data-infra="5">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="hotspot-dot"></div>
+              </div>
+
+              <div class="hotspot amber" style="top: 70%; left: 25%;" data-zone="New Gurgaon" data-score="88" data-appr="16.7" data-infra="15">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="hotspot-dot"></div>
+              </div>
+
+               <div class="hotspot teal" style="top: 45%; left: 15%;" data-zone="Thanisandra" data-score="75" data-appr="9.4" data-infra="6">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="hotspot-dot"></div>
+              </div>
+
+              <!-- Tooltip -->
+              <div id="map-tooltip" class="glass hidden">
+                <h4 id="tooltip-zone">Sector 150</h4>
+                <div class="tooltip-row">
+                  <span>Growth Score:</span>
+                  <span id="tooltip-score" class="teal-text">92</span>
+                </div>
+                <div class="tooltip-row">
+                  <span>Appreciation:</span>
+                  <span id="tooltip-appr">+18.5%</span>
+                </div>
+                <div class="tooltip-row">
+                  <span>Infra Projects:</span>
+                  <span id="tooltip-infra">12</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- News Ticker -->
+            <div class="ticker-container glass">
+              <div class="ticker-wrap">
+                <div class="ticker-content">
+                  <span class="ticker-item"><span class="amber-text">DECLARATION:</span> New Metro line expansion approved for Sector 150 corridor.</span>
+                  <span class="ticker-item"><span class="amber-text">DECLARATION:</span> Industrial land conversion permit issued for Greater Noida West.</span>
+                  <span class="ticker-item"><span class="amber-text">DECLARATION:</span> Smart City infrastructure phase 3 begins in Whitefield.</span>
+                  <span class="ticker-item"><span class="amber-text">DECLARATION:</span> Express highway link planned between Mumbai and Satellite towns.</span>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <!-- Right Panel -->
+          <aside class="sidebar-right glass">
+            <div class="card detail-card levitate">
+              <h3>Zone Detail: <span id="selected-zone-name">Sector 150</span></h3>
+              
+              <div class="velocity-container">
+                <div class="circular-progress">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" class="bg-ring"></circle>
+                    <circle cx="50" cy="50" r="45" class="progress-ring" style="stroke-dasharray: 283; stroke-dashoffset: 22;"></circle>
+                  </svg>
+                  <div class="progress-text">
+                    <span class="number">92</span>
+                    <span class="label">Velocity</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chart-container">
+                <canvas id="radarChart"></canvas>
+                <!-- Fallback SVG if chart.js not loaded, but I'll use SVG directly for reliability -->
+                <div id="svg-radar"></div>
+              </div>
+            </div>
+
+            <div class="card comparable-card levitate" style="animation-delay: 0.5s;">
+              <h3>Comparable Zones</h3>
+              <div class="comp-list">
+                <div class="comp-item">
+                  <div class="comp-info">
+                    <span class="comp-name">New Gurgaon</span>
+                    <span class="comp-score">88% Match</span>
+                  </div>
+                  <div class="sparkline teal">
+                    <svg viewBox="0 0 100 30">
+                      <path d="M0,25 L10,20 L20,22 L30,10 L40,15 L50,5 L60,8 L70,3 L80,10 L100,2" fill="none" stroke="currentColor"></path>
+                    </svg>
+                  </div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-info">
+                    <span class="comp-name">Whitefield Ext</span>
+                    <span class="comp-score">84% Match</span>
+                  </div>
+                  <div class="sparkline violet">
+                    <svg viewBox="0 0 100 30">
+                      <path d="M0,20 L10,25 L20,15 L30,18 L40,10 L50,12 L60,5 L70,8 L80,2 L100,5" fill="none" stroke="currentColor"></path>
+                    </svg>
+                  </div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-info">
+                    <span class="comp-name">Sector 128</span>
+                    <span class="comp-score">76% Match</span>
+                  </div>
+                  <div class="sparkline amber">
+                    <svg viewBox="0 0 100 30">
+                      <path d="M0,15 L10,18 L20,25 L30,22 L40,28 L50,24 L60,26 L70,20 L80,18 L100,15" fill="none" stroke="currentColor"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
